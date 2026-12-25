@@ -1303,6 +1303,86 @@
           "reference": "https://passagemath.org/docs/10.6/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/ell_rational_field.html"
         }
       ]
+    },
+    {
+      "id": "EX-025",
+      "claim_ids": [
+        "C-0052"
+      ],
+      "status": "conditionally_supported",
+      "human_reviewed": false,
+      "question": "Does the signed fourth completed Mellin moment rule out order at least six on 234446.a1?",
+      "decisive_observation": "Under the modular and sign inputs, 15598 ≤ Λ⁽⁴⁾(1) ≤ 17486 on E=234446.a1. Together with C-0051's rank lower bound and the analytic-rank-zero theorem this restricts analytic rank to {2,4}. Exact L'' vanishing remains open.",
+      "negative_control": "The zero Fourier sequence must fail positivity on the very same interval implementation. The final outward padding gives [-1,1].",
+      "stop_condition": "If zero lies within the padded bounds, report inconclusive.",
+      "dependencies": [
+        "Standard modularity, conductor, root number and Euler factors",
+        "Correct decimal rounding and Hasse bound"
+      ],
+      "commands": [
+        "python3 -I -B research/proof_labs/session54_mellin.py"
+      ],
+      "artifacts": [
+        "research/proof_labs/session54_mellin.py",
+        "research/reviews/2026-12-25-whole-problem.md"
+      ],
+      "nonclaims": [
+        "No exact L'' vanishing or leading coefficient formula."
+      ],
+      "cross_disciplines": [
+        {
+          "discipline": "Validated quadrature",
+          "kind": "exact_math",
+          "mechanism": "Bound products by monotone endpoints and signed integer enclosures.",
+          "proof_boundary": "The completed fourth derivative alone cannot distinguish order two from four.",
+          "validating_test": "research/proof_labs/session54_mellin.py",
+          "reference": "https://docs.python.org/3/library/decimal.html"
+        }
+      ]
+    },
+    {
+      "id": "EX-026",
+      "claim_ids": [
+        "C-0053"
+      ],
+      "status": "conditionally_supported",
+      "human_reviewed": false,
+      "question": "Does the Sage primary upper bound force trivial original 11-primary Sha?",
+      "decisive_observation": "Sage 10.6 p_primary_bound(11) returned e=0 on 234446.a1. Accepting the documented upper bound gives trivial 11-primary Sha and, with C-0051, original 11-Selmer dimension four. Sage's trace and a separate numerical-symbol calculation agree on [T⁴]L ≡ 2 mod 11. Levels 121 and 1331 agree and the squared generator gives 7. The normalized algebraic factor is 2 mod 11.",
+      "negative_control": "Reject zero moment, nonzero lower residue, wrong fourth unit, insufficient precision or inconsistent generator change.",
+      "stop_condition": "Require a completed exponent zero and checked applicability to infer vanishing.",
+      "dependencies": [
+        "Sage 10.6 implementation of the Stein–Wuthrich bound and Kato's theorem",
+        "Rank and torsion inputs of C-0051",
+        "Stein–Wuthrich Prop 7.2 and Theorems 6.1 and 7.3, plus symbol normalization and rational reconstruction"
+      ],
+      "commands": [
+        "python3 -I -B research/harness/validate.py",
+        "python3 -I -B research/proof_labs/session55_local.py"
+      ],
+      "artifacts": [
+        "research/proof_labs/session54_sha11.py",
+        ".github/workflows/session54.yml",
+        "research/reviews/2026-12-25-whole-problem.md",
+        "research/proof_labs/session55_audit.py",
+        "research/proof_labs/session55_moments.py",
+        "research/proof_labs/session55_local.py",
+        ".github/workflows/session55.yml",
+        "research/reviews/2026-12-25-whole-problem-02.md"
+      ],
+      "nonclaims": [
+        "No other odd-primary vanishing or exact analytic rank conclusion."
+      ],
+      "cross_disciplines": [
+        {
+          "discipline": "Iwasawa theory",
+          "kind": "exact_math",
+          "mechanism": "Convert an upper exponent zero to vanishing and apply the Kummer exact sequence.",
+          "proof_boundary": "Depends on the Sage bound and Galois image check. Metadata validation alone checks no mathematics.",
+          "validating_test": "research/proof_labs/session54_sha11.py",
+          "reference": "https://doc.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/sha_tate.html"
+        }
+      ]
     }
   ]
 }
