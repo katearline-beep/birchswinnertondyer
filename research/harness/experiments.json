@@ -1383,6 +1383,49 @@
           "reference": "https://doc.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/sha_tate.html"
         }
       ]
+    },
+    {
+      "id": "EX-027",
+      "claim_ids": [
+        "C-0054"
+      ],
+      "status": "conditionally_supported",
+      "human_reviewed": false,
+      "question": "Does an explicit four-point witness meet the forward vanishing theorem and isolate analytic order four with the completed Mellin enclosure?",
+      "decisive_observation": "Four independent points plus the Dec 19 external forward rank inequality imply exact L''(1)=0. With the signed Mellin bound the analytic and algebraic ranks equal four, and 8.815 < L^(4)(1)/24 < 9.073. This is conditional on external work and the analytic inputs.",
+      "negative_control": "The index-four quotient at 29 invalidates the simple binary membership test. The other controls catch a repeated point, a perturbed point and a wrong root.",
+      "stop_condition": "Do not promote a source audit to independent verification. A numerical ratio compatible with a square integer does not prove the leading coefficient identity.",
+      "dependencies": [
+        "External December 19 forward rank inequality for elliptic curves over Q",
+        "Good reduction homomorphism and C-0052 signed Mellin inputs"
+      ],
+      "commands": [
+        "python3 -I -B research/proof_labs/session56_four_points.py",
+        "python3 -I -B research/proof_labs/session56_leading.py"
+      ],
+      "artifacts": [
+        "research/proof_labs/session56_four_points.py",
+        "research/proof_labs/session56_leading.py",
+        "research/reviews/2026-12-25-whole-problem-03.md"
+      ],
+      "nonclaims": [
+        "No independent replay of the December 19 rank proof.",
+        "The companion Sha finiteness proof has not been independently verified here.",
+        "The complete order of Sha is not established.",
+        "No proof here of the refined BSD leading coefficient identity over Q.",
+        "No novelty or expert review is claimed.",
+        "No conclusion on complex order drawn solely from p-adic order."
+      ],
+      "cross_disciplines": [
+        {
+          "discipline": "Arithmetic geometry",
+          "kind": "exact_math",
+          "mechanism": "Four quotient homomorphisms give a binary identity matrix. Apply the one-sided rank inequality.",
+          "proof_boundary": "Point checks alone give no complex vanishing without the external theorem.",
+          "validating_test": "research/proof_labs/session56_four_points.py",
+          "reference": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Statement.lean"
+        }
+      ]
     }
   ]
 }

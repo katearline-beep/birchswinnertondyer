@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "review_id": "WPR-2026-12-25-02",
+  "review_id": "WPR-2026-12-25-03",
   "reviewed_on": "2026-12-25",
   "next_due_on": "2027-01-01",
   "reviewer_type": "ai_assisted_unreviewed",
-  "review_kind": "whole_problem_53_claim_cyclotomic_normalization_review",
+  "review_kind": "whole_problem_54_claim_external_rank_inequality_audit",
   "project": "Birch–Swinnerton-Dyer conjecture for elliptic curves over Q",
   "target_curve": "234446.a1",
   "goal_general": "For every elliptic curve over Q prove equality of Mordell–Weil rank and complex L-function order of vanishing, and the full normalized leading coefficient formula with Sha finiteness.",
@@ -71,7 +71,8 @@
     "C-0050",
     "C-0051",
     "C-0052",
-    "C-0053"
+    "C-0053",
+    "C-0054"
   ],
   "reviewed_prs": [
     "#24",
@@ -116,8 +117,8 @@
     "#97",
     "#98"
   ],
-  "previous_review_id": "WPR-2026-12-25-01",
-  "mathematical_breakthrough_since_previous": "Conditional on the verified cyclotomic fourth unit and the stated ordinary comparison theorems, the characteristic ideal and the analytic ideal over Z_11[[T]] both equal (T^4). Integrality gives trivial 11-primary Sha without requiring Sage's exact regulator determinant. No new bridge to exact complex vanishing.",
+  "previous_review_id": "WPR-2026-12-25-02",
+  "mathematical_breakthrough_since_previous": "Four independent points plus the Dec 19 external forward rank inequality imply exact L''(1)=0. With the signed Mellin bound the analytic and algebraic ranks equal four, and 8.815 < L^(4)(1)/24 < 9.073. This is conditional on external work and the analytic inputs.",
   "new_proven_bridge_evidence": [],
   "evidence_classes": [
     {
@@ -375,9 +376,13 @@
     {
       "category": "conditional_published_theorem",
       "statement": "Conditional on the verified cyclotomic fourth unit and the stated ordinary comparison theorems, the characteristic ideal and the analytic ideal over Z_11[[T]] both equal (T^4). Integrality gives trivial 11-primary Sha without requiring Sage's exact regulator determinant."
+    },
+    {
+      "category": "provisional_computational_certificate",
+      "statement": "Four independent points plus the Dec 19 external forward rank inequality imply exact L''(1)=0. With the signed Mellin bound the analytic and algebraic ranks equal four, and 8.815 < L^(4)(1)/24 < 9.073. This is conditional on external work and the analytic inputs."
     }
   ],
-  "deepest_open_implication": "Exact original complex second central derivative L''(E,1)=0 on the focal algebraic rank-four elliptic curve is UNPROVED; no established characteristic-zero theorem converts our anticyclotomic 11-adic Bockstein or finite arithmetic to this complex vanishing. Nonzero fourth complex derivative, original Sha at odd primes, total finiteness and leading coefficient also remain open. C0051 only establishes original Sha[2^infinity]=0 and rational rank four.",
+  "deepest_open_implication": "The December 19 forward theorem supplies the exact implication if accepted. Independent formal replay remains outstanding. The normalized leading coefficient formula for rank four over Q remains separate.",
   "tracks": [
     {
       "track": "H1",
@@ -398,10 +403,10 @@
     {
       "track": "H3",
       "decision": "active_prioritized",
-      "last_evidence": "Exact identity L'''(E/K_D,1)=3 L''(E,1)L'(E^D,1) and admissible quadratic fields; targeted 2024/2026 papers supply first derivatives, not a third derivative formula for weight-two E/K_D. Session31 Yun-Zhang II (Annals2019) supplies higher derivative-product/intersection identities over function fields only; r3,a2 has the desired derivative-product type, but no characteristic-zero object or vanishing is constructed. Oct30 direct source check of Kim arXiv:2203.12161 introduction: its 'higher Gross-Zagier' is a structural Kolyvagin-system/modular-symbol refinement and explicitly contrasts number fields with Yun–Zhang's function-field higher derivatives. Sano's p-adic derived regulator is not a complex third-derivative theorem. Nov6 formal rank-two parity/product negative control gives nonzero third derivative 6 despite even/odd functional-equation signs. New October 2026 low-Selmer-corank BSD preprints cannot apply to rank-four curve (Selmer corank >=4 by Kummer injection). Nov20 outside scan: Liu arXiv:2611.10478 (Nov7) motivic doubling-method Gross–Zagier-type formula and Du–Peng arXiv:2603.15795 higher-weight central derivative intersection formula have no source-verified weight-two third complex derivative specialization; only abstracts checked.",
-      "missing_bridge": "A characteristic-zero weight-two geometric identity with actual original complex third derivative L'''(E/K,1) as its output, an independent vanishing reason and correct product-rule normalization isolating L''(E,1) using certified twist L'(1) nonzero. No theorem connecting the new original rank4/Sha2 arithmetic certificate to complex central L'' vanishing; this stays the highest-risk missing arrow.",
+      "last_evidence": "Four independent points plus the Dec 19 external forward rank inequality imply exact L''(1)=0. With the signed Mellin bound the analytic and algebraic ranks equal four, and 8.815 < L^(4)(1)/24 < 9.073. This is conditional on external work and the analytic inputs.",
+      "missing_bridge": "The December 19 forward theorem supplies the exact implication if accepted. Independent formal replay remains outstanding. The normalized leading coefficient formula for rank four over Q remains separate.",
       "falsifier": "Reject any higher-Gross–Zagier claim whose actual output is modular symbols, Selmer structure, p-adic height, a higher-weight first derivative or a characteristic-p function-field L derivative, rather than the target number-field third COMPLEX derivative. Exact rank-two F=t²+a t⁴, G=t+b t³ has (FG)'''(0)=6: parity alone never supplies required vanishing.",
-      "next_test": "Read Liu Nov7 full theorem and Du–Peng theorem hypotheses; accept only an exact weight-two characteristic-zero third complex derivative identity plus independent vanishing, not a first derivative or conjectural motivic comparison."
+      "next_test": "Verify the exact Lean statement and all transitive imports at the source snapshot before removing the dependency flag."
     },
     {
       "track": "H4",
@@ -414,10 +419,10 @@
     {
       "track": "H5",
       "decision": "diagnostic",
-      "last_evidence": "Under the modular and sign inputs, 15598 ≤ Λ⁽⁴⁾(1) ≤ 17486 on E=234446.a1. Together with C-0051's rank lower bound and the analytic-rank-zero theorem this restricts analytic rank to {2,4}. Exact L'' vanishing remains open.",
+      "last_evidence": "Completed fourth derivative in [16304,16779] on the 1/1024 mesh with rational endpoint checks.",
       "missing_bridge": "A proof of exact vanishing of L''; arbitrary additional floating precision cannot provide it.",
       "falsifier": "Rank-two control or changed arithmetic model breaks apparent stability; numerical near-zero is never exact zero.",
-      "next_test": "Check the original L'' vanishing implication independently of the completed fourth derivative."
+      "next_test": "Compute a rigorously bounded ratio of the leading Taylor coefficient to the full period, saturated regulator and local factors."
     },
     {
       "track": "H6",
@@ -428,13 +433,13 @@
       "next_test": "Remain parked: require a well-defined characteristic-zero projector with a source-matched complex period/derivative comparison and rank-two negative control."
     }
   ],
-  "selected_next_experiment": "Require a theorem linking the original complex second derivative to rank four. Audit the exact implication before further computations.",
-  "selected_experiment_kill_criterion": "Reject comparisons involving only cyclotomic orders or an assumed higher-rank BSD identity without an independently proved complex vanishing theorem.",
-  "conservative_next_lemma": "Completed: actual exact finite-field 11-primary reduction matrix of four rational MW points has determinant 5 mod11; #E(F3)=7 excludes rational 2/11 torsion. Two independent complete 2-Selmer implementations yield dimension4, hence rank E(Q)=4 and Sha(E/Q)[2^infinity]=0 by Selmer exact sequence. This is an internally verified special case, not a new general theorem.",
-  "credible_leapfrog": "Try a fully audited original eleven-Selmer descent or arithmetic dual upper bound giving dim_F11 Sel_11(E/Q)<=4. Combined with the existing four independent rational points this would prove original Sha(E/Q)[11^infinity]=0; do not infer the positive Selmer bound from the already computed twist negative line.",
-  "speculative_wild_option": "Find a genuine characteristic-zero higher Gross–Zagier/Beilinson–Bloch formula that outputs the exact complex third derivative L'''(E/K,1) and can rigorously force its zero from a verified geometric cycle identity. Combined with the source-bounded nonzero -7 twist derivative, this would imply the missing original L''(E,1)=0. No such applicable theorem has been established.",
-  "deprioritized_work": "Park further auxiliary torsion-field class group extensions, additional 11-adic digits and synthetic affine group-size estimates unless they are connected by explicit proved maps into a complete original 11-Selmer upper bound, exact derived Selmer height, or the original complex derivative. Preserve past finite arithmetic as reproducible diagnostics, not proof of BSD analytic rank.",
-  "negative_control_reviewed": "Reject zero moment, nonzero lower residue, wrong fourth unit, insufficient precision or inconsistent generator change.",
+  "selected_next_experiment": "Verify EllipticRank.upper against the pinned source and assess a certified period and saturated regulator comparison for the refined formula.",
+  "selected_experiment_kill_criterion": "Do not promote a source audit to independent verification. A numerical ratio compatible with a square integer does not prove the leading coefficient identity.",
+  "conservative_next_lemma": "Verify the exact Lean statement and all transitive imports at the source snapshot before removing the dependency flag.",
+  "credible_leapfrog": "Compute a rigorously bounded ratio of the leading Taylor coefficient to the full period, saturated regulator and local factors.",
+  "speculative_wild_option": "Prove a noncircular arithmetic formula for the complex leading term in rank four without assuming BSD.",
+  "deprioritized_work": "Avoid identifying cyclotomic and complex orders by analogy. The external forward inequality gives a direct conditional route.",
+  "negative_control_reviewed": "The index-four quotient at 29 invalidates the simple binary membership test. The other controls catch a repeated point, a perturbed point and a wrong root.",
   "sources": [
     "CLAIMS.md",
     "research/strategy/HIGH_UPSIDE_PORTFOLIO.md",
@@ -615,18 +620,20 @@
     "research/proof_labs/session55_audit.py",
     "research/proof_labs/session55_moments.py",
     "research/proof_labs/session55_local.py",
-    "https://wstein.org/papers/mcom2649-iwasawa-alg.pdf"
+    "https://wstein.org/papers/mcom2649-iwasawa-alg.pdf",
+    "research/reviews/2026-12-25-whole-problem-03.md",
+    "research/proof_labs/session56_four_points.py",
+    "research/proof_labs/session56_leading.py",
+    "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Statement.lean"
   ],
-  "journal_path": "research/reviews/2026-12-25-whole-problem-02.md",
+  "journal_path": "research/reviews/2026-12-25-whole-problem-03.md",
   "not_established": [
-    "No proof of the general Birch–Swinnerton-Dyer conjecture for every elliptic curve over Q, including analytic/algebraic rank equality.",
-    "No exact original complex vanishing L''(234446.a1,1)=0 has been proved; its arithmetic p-adic analogues do not suffice.",
-    "No rigorous nonzero fourth complex derivative L^(4)(234446.a1,1) has been proved, so the exact complex analytic rank four is unresolved.",
-    "No finiteness of original Tate–Shafarevich group Sha(E/Q) or the normalized full BSD leading coefficient has been proved.",
-    "No actual arithmetic supported first correction, complete nonabelian Galois cochain, ordinary Greenberg compatibility or evaluated second Bockstein is constructed.",
-    "No independent expert review or new noncircular bridge from existing arithmetic results to the original complex L-function is established.",
-    "No local full repository validation success was claimed; review workflow checks are separate from proof of any mathematical theorem.",
-    "Total Sha finiteness and unrestricted odd-primary control remain open after the conditional single-prime bound."
+    "No independent replay of the December 19 rank proof.",
+    "The companion Sha finiteness proof has not been independently verified here.",
+    "The complete order of Sha is not established.",
+    "No proof here of the refined BSD leading coefficient identity over Q.",
+    "No novelty or expert review is claimed.",
+    "No conclusion on complex order drawn solely from p-adic order."
   ],
   "reviewed_issues": [
     "#61",
@@ -650,6 +657,6 @@
     "#4",
     "#3"
   ],
-  "git_baseline_head": "b6447fe9d771c47d9e61e2ab99898d1e2d72a79b",
+  "git_baseline_head": "17ce1c9f4c921ba035403cd9029e45c08498ec8b",
   "baseline_checked_at": "2026-12-25"
 }

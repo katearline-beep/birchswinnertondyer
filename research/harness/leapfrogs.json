@@ -958,6 +958,35 @@
           "evidence": "Sage's trace and a separate numerical-symbol calculation agree on [T⁴]L ≡ 2 mod 11. Levels 121 and 1331 agree and the squared generator gives 7. The normalized algebraic factor is 2 mod 11."
         }
       ]
+    },
+    {
+      "id": "LF-024",
+      "experiment_id": "EX-027",
+      "title": "Point independence to complex Taylor vanishing",
+      "known_baseline": "The completed fourth derivative is nonzero under C-0052 hypotheses.",
+      "missing_arrow": "Independently verify the external one-sided theorem for the original Hasse–Weil function.",
+      "hypothetical_bridge": "The forward inequality transports a four-point lower bound to analytic order.",
+      "if_then_statement": "IF the external forward theorem applies THEN the four independent points force all complex Taylor coefficients below order four to vanish.",
+      "would_unlock": "Exact analytic order four independently of a p-adic order comparison.",
+      "unverified_dependencies": "External Lean proof and the signed Mellin normalization need independent review.",
+      "negative_control": "The index-four quotient at 29 invalidates the simple binary membership test. The other controls catch a repeated point, a perturbed point and a wrong root.",
+      "next_decisive_test": "Verify the exact Lean statement and all transitive imports at the source snapshot before removing the dependency flag.",
+      "kill_criterion": "Do not promote a source audit to independent verification. A numerical ratio compatible with a square integer does not prove the leading coefficient identity.",
+      "source": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Statement.lean",
+      "test_path": "research/proof_labs/session56_four_points.py",
+      "gate": "G2",
+      "decision": "active",
+      "proof_status": "speculative",
+      "novelty_status": "unverified",
+      "reviewed": false,
+      "not_unlocked": "The complete leading coefficient formula remains open in this work.",
+      "decision_log": [
+        {
+          "date": "2026-12-25",
+          "outcome": "active",
+          "evidence": "Four independent points plus the Dec 19 external forward rank inequality imply exact L''(1)=0. With the signed Mellin bound the analytic and algebraic ranks equal four, and 8.815 < L^(4)(1)/24 < 9.073. This is conditional on external work and the analytic inputs."
+        }
+      ]
     }
   ]
 }
