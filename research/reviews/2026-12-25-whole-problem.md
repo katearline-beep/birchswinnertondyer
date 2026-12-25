@@ -45,3 +45,11 @@ The [PARI comparison](https://github.com/katearline-beep/birchswinnertondyer/act
 - [Rank zero and one theorem](https://ravif.web.illinois.edu/exposition/seminar_talks/Kolyvagin%27s%20theorem.pdf)
 - [Decimal rounding](https://docs.python.org/3/library/decimal.html)
 - [Sage primary bound](https://doc.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/sha_tate.html)
+
+## Original curve at 11 | C-0053
+
+[Inspected Sage 10.6 run 51832536710, job 160244449666](https://github.com/katearline-beep/birchswinnertondyer/actions/runs/51832536710/job/160244449666) on 3c2ca0bdda715cbf5484c3dbe1719bd3e2793cbd, using the pinned container and proof flags. Reproduce with `sage -python research/proof_labs/session54_sha11.py`. The log reports conductor 234446, root number +1, a₁₁=−6, discriminant 468892, control 389a1 exponent 0, surjectivity True, and **BOUND EXPONENT 0**. The warning about the Cremona table concerns modular symbol runtime. The calculation completed.
+
+The [Sage specification for p_primary_bound](https://doc.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/sha_tate.html#sage.schemes.elliptic_curves.sha_tate.Sha.p_primary_bound) gives an upper bound 11^e for the order, via Stein–Wuthrich and Kato. Here 11>3, reduction is good ordinary by the discriminant and trace, and Sage reports surjectivity. Accepting that implementation and its theorem inputs, e=0 forces **Sha(E/Q)[11^∞]=0**. Sharpness of a positive bound is unnecessary. By #96, rank is four and there is no rational 11-torsion. The Kummer exact sequence therefore gives **dim over F₁₁ Sel₁₁(E/Q)=4**. This is an indirect bound, without constructing an 11-descent. The rank-two control exercises the same software. It is not an independent verification of Sage's normalization, precision or theorem implementation.
+
+No conclusion about all odd primes, total Sha finiteness, or the complex second derivative follows. Next step is independent review of the Sage 10.6 code path, especially the period and regulator factors. A failure there would withdraw this conditional conclusion without affecting C-0052.

@@ -4,7 +4,7 @@
   "reviewed_on": "2026-12-25",
   "next_due_on": "2027-01-01",
   "reviewer_type": "ai_assisted_unreviewed",
-  "review_kind": "whole_problem_52_claim_completed_mellin_bound",
+  "review_kind": "whole_problem_53_claim_mellin_and_original_sha11",
   "project": "Birch–Swinnerton-Dyer conjecture for elliptic curves over Q",
   "target_curve": "234446.a1",
   "goal_general": "For every elliptic curve over Q prove equality of Mordell–Weil rank and complex L-function order of vanishing, and the full normalized leading coefficient formula with Sha finiteness.",
@@ -70,7 +70,8 @@
     "C-0049",
     "C-0050",
     "C-0051",
-    "C-0052"
+    "C-0052",
+    "C-0053"
   ],
   "reviewed_prs": [
     "#24",
@@ -115,7 +116,7 @@
     "#97"
   ],
   "previous_review_id": "WPR-2026-11-21-01",
-  "mathematical_breakthrough_since_previous": "Under the modular and sign inputs, 15598 ≤ Λ⁽⁴⁾(1) ≤ 17486 on E=234446.a1. Together with C-0051's rank lower bound and the analytic-rank-zero theorem this restricts analytic rank to {2,4}. Exact L'' vanishing remains open.",
+  "mathematical_breakthrough_since_previous": "Under the modular and sign inputs, 15598 ≤ Λ⁽⁴⁾(1) ≤ 17486 on E=234446.a1. Together with C-0051's rank lower bound and the analytic-rank-zero theorem this restricts analytic rank to {2,4}. Exact L'' vanishing remains open. Sage 10.6 p_primary_bound(11) returned e=0 on 234446.a1. Accepting the documented upper bound gives trivial 11-primary Sha and, with C-0051, original 11-Selmer dimension four.",
   "new_proven_bridge_evidence": [],
   "evidence_classes": [
     {
@@ -365,6 +366,10 @@
     {
       "category": "provisional_computational_certificate",
       "statement": "Under the modular and sign inputs, 15598 ≤ Λ⁽⁴⁾(1) ≤ 17486 on E=234446.a1. Together with C-0051's rank lower bound and the analytic-rank-zero theorem this restricts analytic rank to {2,4}. Exact L'' vanishing remains open."
+    },
+    {
+      "category": "provisional_computational_certificate",
+      "statement": "Sage 10.6 p_primary_bound(11) returned e=0 on 234446.a1. Accepting the documented upper bound gives trivial 11-primary Sha and, with C-0051, original 11-Selmer dimension four."
     }
   ],
   "deepest_open_implication": "Exact original complex second central derivative L''(E,1)=0 on the focal algebraic rank-four elliptic curve is UNPROVED; no established characteristic-zero theorem converts our anticyclotomic 11-adic Bockstein or finite arithmetic to this complex vanishing. Nonzero fourth complex derivative, original Sha at odd primes, total finiteness and leading coefficient also remain open. C0051 only establishes original Sha[2^infinity]=0 and rational rank four.",
@@ -372,10 +377,10 @@
     {
       "track": "H1",
       "decision": "active_prioritized",
-      "last_evidence": "No new merged arithmetic result since PR75 (2026-10-22). C0044 negative residual line, C0046/47 conditional integral global first lifts, and C0048/49 actual local norm/conditional residual normalization remain the strongest inputs. Exact toy counterexample now rejects promotion to a second lift. Session38 gives arithmetic commutator constraint C0050; no supported realization obtained. Oct30 review: C0050 arithmetic nonzero first commutator remains unmerged on stacked PR77; no actual supported correction or nonabelian arithmetic quotient exists. An exact toy group can pass this commutator while failing every second lift. Nov13 BKS full-text audit: Theorem1.3 cohomological norm containment requires both p-primary Sha finiteness conditions; no original complex arrow. Nov20 exact synthetic F11 test shows separate Frobenius/local feasibility, even pairwise, does not imply simultaneous supported global cochain. Session53 independently proves original rank4 and Sha[2^infinity]=0 by 2-Selmer but this does not evaluate any 11-adic first correction or L''.",
+      "last_evidence": "Sage 10.6 p_primary_bound(11) returned e=0 on 234446.a1. Accepting the documented upper bound gives trivial 11-primary Sha and, with C-0051, original 11-Selmer dimension four.",
       "missing_bridge": "A genuinely arithmetically realized nonabelian finite quotient with evaluated rho,ell,c0,c1 for x=P2-2P1; all Galois relations, original ramification support, ordinary Greenberg local restrictions and actual [10]Q Shapiro comparison. Beyond that, a noncircular original COMPLEX L'' comparison.",
       "falsifier": "Reject any candidate killing the C0050 Frobenius commutator, failing a defining Galois relation, or lacking a source-matched local map. Oct30 toy G=<h,g | [h,[h,g]]=1> demonstrates that passing first noncommutativity cannot force a second lift. Do not claim global impossibility from this toy. Nov20 simultaneous affine-system gluing countermodel: each pair feasible but full system inconsistent; must assemble a single actual arithmetic matrix.",
-      "next_test": "Only a complete original classical 11-Selmer dimension upper4 or an evaluated supported first-cochain and Greenberg-local compatible map would move H1 toward an original arithmetic BSD component; do not infer from twist Sel11."
+      "next_test": "Independently audit the Sage 10.6 Stein–Wuthrich computation and theorem hypotheses before promotion."
     },
     {
       "track": "H2",
@@ -418,7 +423,7 @@
       "next_test": "Remain parked: require a well-defined characteristic-zero projector with a source-matched complex period/derivative comparison and rank-two negative control."
     }
   ],
-  "selected_next_experiment": "Audit cyclotomic Sha bounds at 11 and independently review the exact complex second-derivative obstruction. No precision-only promotion.",
+  "selected_next_experiment": "Independently audit the Sage 10.6 Stein–Wuthrich computation and theorem hypotheses before promotion.",
   "selected_experiment_kill_criterion": "If no complete original 11-Selmer upper bound is supplied by a rigorously correct algorithm/theorem with all local conditions and proof provenance, report original Sha[11] UNDETERMINED, and stop adding unrelated local precision, Kummer field degrees or finite-quotient ranks. A failed/timeout expensive 11-descent is inconclusive. Any proposed analytic rank conclusion must additionally furnish an exact COMPLEX L''(E,1) bridge.",
   "conservative_next_lemma": "Completed: actual exact finite-field 11-primary reduction matrix of four rational MW points has determinant 5 mod11; #E(F3)=7 excludes rational 2/11 torsion. Two independent complete 2-Selmer implementations yield dimension4, hence rank E(Q)=4 and Sha(E/Q)[2^infinity]=0 by Selmer exact sequence. This is an internally verified special case, not a new general theorem.",
   "credible_leapfrog": "Try a fully audited original eleven-Selmer descent or arithmetic dual upper bound giving dim_F11 Sel_11(E/Q)<=4. Combined with the existing four independent rational points this would prove original Sha(E/Q)[11^infinity]=0; do not infer the positive Selmer bound from the already computed twist negative line.",
@@ -611,7 +616,7 @@
     "No actual arithmetic supported first correction, complete nonabelian Galois cochain, ordinary Greenberg compatibility or evaluated second Bockstein is constructed.",
     "No independent expert review or new noncircular bridge from existing arithmetic results to the original complex L-function is established.",
     "No local full repository validation success was claimed; review workflow checks are separate from proof of any mathematical theorem.",
-    "No complete original 11-Selmer upper-bound certificate is present; twist-side C0044 controls only the negative eigenspace over the quadratic extension. Thus original Sha[11] and odd-primary finiteness are not proved by C0051."
+    "Total Sha finiteness and unrestricted odd-primary control remain open after the conditional single-prime bound."
   ],
   "reviewed_issues": [
     "#61",

@@ -1339,6 +1339,43 @@
           "reference": "https://docs.python.org/3/library/decimal.html"
         }
       ]
+    },
+    {
+      "id": "EX-026",
+      "claim_ids": [
+        "C-0053"
+      ],
+      "status": "conditionally_supported",
+      "human_reviewed": false,
+      "question": "Does the Sage primary upper bound force trivial original 11-primary Sha?",
+      "decisive_observation": "Sage 10.6 p_primary_bound(11) returned e=0 on 234446.a1. Accepting the documented upper bound gives trivial 11-primary Sha and, with C-0051, original 11-Selmer dimension four.",
+      "negative_control": "Reject nonzero control output on 389a1 and any mismatched conductor, root sign or trace. No inference on timeout.",
+      "stop_condition": "Require a completed exponent zero and checked applicability to infer vanishing.",
+      "dependencies": [
+        "Sage 10.6 implementation of the Stein–Wuthrich bound and Kato's theorem",
+        "Rank and torsion inputs of C-0051"
+      ],
+      "commands": [
+        "python3 -I -B research/harness/validate.py"
+      ],
+      "artifacts": [
+        "research/proof_labs/session54_sha11.py",
+        ".github/workflows/session54.yml",
+        "research/reviews/2026-12-25-whole-problem.md"
+      ],
+      "nonclaims": [
+        "No other odd-primary vanishing or exact analytic rank conclusion."
+      ],
+      "cross_disciplines": [
+        {
+          "discipline": "Iwasawa theory",
+          "kind": "exact_math",
+          "mechanism": "Convert an upper exponent zero to vanishing and apply the Kummer exact sequence.",
+          "proof_boundary": "Depends on the Sage bound and Galois image check. Metadata validation alone checks no mathematics.",
+          "validating_test": "research/proof_labs/session54_sha11.py",
+          "reference": "https://doc.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/sha_tate.html"
+        }
+      ]
     }
   ]
 }
