@@ -31,11 +31,13 @@ where both sums start at 2049. For t≥exp(8)>2980, log⁴(t)≤t² by monotonic
 
 One unit per side more than covers both. All interval claims depend on the implementation and trusted inputs above.
 
+An additional independent test, `python3 -I -B research/proof_labs/session54_endpoints.py`, encloses all 2049 endpoint pairs by integer arithmetic, Machin's identity and repeated squaring. Each rational interval must fit inside the decimal padding. Both meshes use subsets of these endpoints.
+
 ## Decision across H1–H6
 
 H1 tests a cyclotomic upper bound for original Sha at 11. With rank four and no rational 11-torsion, a verified exponent zero implies Selmer dimension four by Kummer. A timeout, an unsupported hypothesis, or a positive upper exponent cannot show vanishing. H2 still needs genuine global cochains. H3 requires a higher derivative identity with the correct complex target. H4 and H6 remain parked pending a comparison or projector. H5 now has an upper bound. The decisive falsifier for order four would be an interval excluding zero for L'' itself.
 
-Safe next check: compare coefficients with independent PARI output. Credible route: verify a complete cyclotomic bound including the period normalization and theorem hypotheses. Speculative route: a higher Gross–Zagier formula forcing the original complex second derivative to vanish. No such map is supplied. No proof of total Sha finiteness, leading coefficient, or general BSD.
+The [PARI comparison](https://github.com/katearline-beep/birchswinnertondyer/actions/runs/51832861723/job/160245506300) matched all 2048 coefficients. The next check is external review of the Mellin normalization. Credible route: verify a complete cyclotomic bound including the period normalization and theorem hypotheses. Speculative route: a higher Gross–Zagier formula forcing the original complex second derivative to vanish. No such map is supplied. No proof of total Sha finiteness, leading coefficient, or general BSD.
 
 ### References
 
