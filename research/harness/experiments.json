@@ -1426,6 +1426,46 @@
           "reference": "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Statement.lean"
         }
       ]
+    },
+    {
+      "id": "EX-028",
+      "claim_ids": [
+        "C-0055"
+      ],
+      "status": "conditionally_supported",
+      "human_reviewed": false,
+      "question": "Does the normalized leading term isolate a single integer after independent lattice saturation and full period normalization?",
+      "decisive_observation": "Given algebraic rank four, B=((4,3),(5,-2),(6,-1),(8,7)) generates E(Q) and the Session 56 lattice has index three. Under C-0054 vanishing and the analytic inputs the normalized BSD ratio is within 10^-15 of one. This isolates one as the only integer candidate.",
+      "negative_control": "Index-three lattice changes the determinant by nine. Omitting one real component doubles the ratio. Both wrong normalizations must exclude one.",
+      "stop_condition": "Reject a predicted integer as proof of integrality, triviality of Sha or the leading-term identity. Reject using the desired identity to bound the denominator.",
+      "dependencies": [
+        "Algebraic rank four and canonical height theory",
+        "C-0054 forward inequality and C-0052 modular inputs",
+        "Strip quadrature theorem and AGM period identity"
+      ],
+      "commands": [
+        "python3 -I -B research/proof_labs/session57_refined.py",
+        "gp -q -f -s 128000000 research/proof_labs/session57_pari.gp"
+      ],
+      "artifacts": [
+        "research/proof_labs/session57_refined.py",
+        "research/reviews/2026-12-25-whole-problem-04.md",
+        "research/proof_labs/session57_pari.gp",
+        ".github/workflows/session57.yml"
+      ],
+      "nonclaims": [
+        "No proof of the exact leading term formula or vanishing of Sha."
+      ],
+      "cross_disciplines": [
+        {
+          "discipline": "Validated numerical integration",
+          "kind": "exact_math",
+          "mechanism": "Use an explicit analytic strip bound for trapezoid errors and outward intervals for the regulator.",
+          "proof_boundary": "The interval cannot supply the missing arithmetic identity.",
+          "validating_test": "research/proof_labs/session57_refined.py",
+          "reference": "https://doi.org/10.1137/130932132"
+        }
+      ]
     }
   ]
 }

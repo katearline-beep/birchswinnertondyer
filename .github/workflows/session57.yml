@@ -1,0 +1,25 @@
+name: Session57 refined BSD ratio
+on:
+  pull_request:
+    paths:
+      - 'research/proof_labs/session57*'
+      - 'research/proof_labs/session54_mellin.py'
+      - '.github/workflows/session57.yml'
+permissions:
+  contents: read
+jobs:
+  ratio:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 -I -B research/proof_labs/session57_refined.py
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends pari-gp
+      - name: Cross-check with PARI
+        run: |
+          set -euo pipefail
+          gp -q -f -s 128000000 research/proof_labs/session57_pari.gp 2>&1 | tee /tmp/pari57.log
+          ! grep -F '***' /tmp/pari57.log || exit 1
+          grep -q '^PASS independent PARI' /tmp/pari57.log

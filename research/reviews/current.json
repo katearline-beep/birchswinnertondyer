@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "review_id": "WPR-2026-12-25-03",
+  "review_id": "WPR-2026-12-25-04",
   "reviewed_on": "2026-12-25",
   "next_due_on": "2027-01-01",
   "reviewer_type": "ai_assisted_unreviewed",
-  "review_kind": "whole_problem_54_claim_external_rank_inequality_audit",
+  "review_kind": "whole_problem_55_claim_refined_ratio_audit",
   "project": "Birch–Swinnerton-Dyer conjecture for elliptic curves over Q",
   "target_curve": "234446.a1",
   "goal_general": "For every elliptic curve over Q prove equality of Mordell–Weil rank and complex L-function order of vanishing, and the full normalized leading coefficient formula with Sha finiteness.",
@@ -72,7 +72,8 @@
     "C-0051",
     "C-0052",
     "C-0053",
-    "C-0054"
+    "C-0054",
+    "C-0055"
   ],
   "reviewed_prs": [
     "#24",
@@ -115,10 +116,11 @@
     "#81",
     "#96",
     "#97",
-    "#98"
+    "#98",
+    "#99"
   ],
-  "previous_review_id": "WPR-2026-12-25-02",
-  "mathematical_breakthrough_since_previous": "Four independent points plus the Dec 19 external forward rank inequality imply exact L''(1)=0. With the signed Mellin bound the analytic and algebraic ranks equal four, and 8.815 < L^(4)(1)/24 < 9.073. This is conditional on external work and the analytic inputs.",
+  "previous_review_id": "WPR-2026-12-25-03",
+  "mathematical_breakthrough_since_previous": "Given algebraic rank four, B=((4,3),(5,-2),(6,-1),(8,7)) generates E(Q) and the Session 56 lattice has index three. Under C-0054 vanishing and the analytic inputs the normalized BSD ratio is within 10^-15 of one. This isolates one as the only integer candidate.",
   "new_proven_bridge_evidence": [],
   "evidence_classes": [
     {
@@ -380,9 +382,13 @@
     {
       "category": "provisional_computational_certificate",
       "statement": "Four independent points plus the Dec 19 external forward rank inequality imply exact L''(1)=0. With the signed Mellin bound the analytic and algebraic ranks equal four, and 8.815 < L^(4)(1)/24 < 9.073. This is conditional on external work and the analytic inputs."
+    },
+    {
+      "category": "provisional_computational_certificate",
+      "statement": "Given algebraic rank four, B=((4,3),(5,-2),(6,-1),(8,7)) generates E(Q) and the Session 56 lattice has index three. Under C-0054 vanishing and the analytic inputs the normalized BSD ratio is within 10^-15 of one. This isolates one as the only integer candidate."
     }
   ],
-  "deepest_open_implication": "The December 19 forward theorem supplies the exact implication if accepted. Independent formal replay remains outstanding. The normalized leading coefficient formula for rank four over Q remains separate.",
+  "deepest_open_implication": "The ratio interval gives neither an exact identification with the order of Sha nor a proof of trivial Sha. External rank formalization has not been independently replayed.",
   "tracks": [
     {
       "track": "H1",
@@ -419,10 +425,10 @@
     {
       "track": "H5",
       "decision": "diagnostic",
-      "last_evidence": "Completed fourth derivative in [16304,16779] on the 1/1024 mesh with rational endpoint checks.",
-      "missing_bridge": "A proof of exact vanishing of L''; arbitrary additional floating precision cannot provide it.",
+      "last_evidence": "Given algebraic rank four, B=((4,3),(5,-2),(6,-1),(8,7)) generates E(Q) and the Session 56 lattice has index three. Under C-0054 vanishing and the analytic inputs the normalized BSD ratio is within 10^-15 of one. This isolates one as the only integer candidate.",
+      "missing_bridge": "The ratio interval gives neither an exact identification with the order of Sha nor a proof of trivial Sha. External rank formalization has not been independently replayed.",
       "falsifier": "Rank-two control or changed arithmetic model breaks apparent stability; numerical near-zero is never exact zero.",
-      "next_test": "Compute a rigorously bounded ratio of the leading Taylor coefficient to the full period, saturated regulator and local factors."
+      "next_test": "Audit all-prime arithmetic bounds for Sha or an independent rationality and denominator theorem for the normalized ratio."
     },
     {
       "track": "H6",
@@ -433,13 +439,13 @@
       "next_test": "Remain parked: require a well-defined characteristic-zero projector with a source-matched complex period/derivative comparison and rank-two negative control."
     }
   ],
-  "selected_next_experiment": "Verify EllipticRank.upper against the pinned source and assess a certified period and saturated regulator comparison for the refined formula.",
-  "selected_experiment_kill_criterion": "Do not promote a source audit to independent verification. A numerical ratio compatible with a square integer does not prove the leading coefficient identity.",
-  "conservative_next_lemma": "Verify the exact Lean statement and all transitive imports at the source snapshot before removing the dependency flag.",
-  "credible_leapfrog": "Compute a rigorously bounded ratio of the leading Taylor coefficient to the full period, saturated regulator and local factors.",
-  "speculative_wild_option": "Prove a noncircular arithmetic formula for the complex leading term in rank four without assuming BSD.",
-  "deprioritized_work": "Avoid identifying cyclotomic and complex orders by analogy. The external forward inequality gives a direct conditional route.",
-  "negative_control_reviewed": "The index-four quotient at 29 invalidates the simple binary membership test. The other controls catch a repeated point, a perturbed point and a wrong root.",
+  "selected_next_experiment": "Audit all-prime arithmetic bounds for Sha or an independent rationality and denominator theorem for the normalized ratio.",
+  "selected_experiment_kill_criterion": "Reject a predicted integer as proof of integrality, triviality of Sha or the leading-term identity. Reject using the desired identity to bound the denominator.",
+  "conservative_next_lemma": "Independently verify saturation and the archimedean error estimates before any claim promotion.",
+  "credible_leapfrog": "Identify arithmetic evidence excluding additional primary components without using the BSD formula.",
+  "speculative_wild_option": "An independent denominator bound of 10^15 would force the normalized ratio to equal one, leaving Sha to check separately.",
+  "deprioritized_work": "Further numerical precision alone cannot establish an exact identity or exclude any additional prime in Sha.",
+  "negative_control_reviewed": "Index-three lattice changes the determinant by nine. Omitting one real component doubles the ratio. Both wrong normalizations must exclude one.",
   "sources": [
     "CLAIMS.md",
     "research/strategy/HIGH_UPSIDE_PORTFOLIO.md",
@@ -624,9 +630,13 @@
     "research/reviews/2026-12-25-whole-problem-03.md",
     "research/proof_labs/session56_four_points.py",
     "research/proof_labs/session56_leading.py",
-    "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Statement.lean"
+    "https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/EllipticRank/Statement.lean",
+    "research/reviews/2026-12-25-whole-problem-04.md",
+    "research/proof_labs/session57_refined.py",
+    "research/proof_labs/session57_pari.gp",
+    "https://doi.org/10.1137/130932132"
   ],
-  "journal_path": "research/reviews/2026-12-25-whole-problem-03.md",
+  "journal_path": "research/reviews/2026-12-25-whole-problem-04.md",
   "not_established": [
     "No independent replay of the December 19 rank proof.",
     "The companion Sha finiteness proof has not been independently verified here.",
@@ -657,6 +667,6 @@
     "#4",
     "#3"
   ],
-  "git_baseline_head": "17ce1c9f4c921ba035403cd9029e45c08498ec8b",
+  "git_baseline_head": "a0c5b4c8cd0f478decc14964d3cc9952ccb51677",
   "baseline_checked_at": "2026-12-25"
 }
