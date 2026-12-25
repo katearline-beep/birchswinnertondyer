@@ -1,8 +1,10 @@
 name: Session54 original Sha at 11
 on:
+  pull_request:
+    paths: [.github/workflows/session54.yml, research/proof_labs/session54_sha11.py, research/proof_labs/session54_mellin.py, research/proof_labs/session54_endpoints.py]
   push:
     branches: [research/session54-rank-and-sha11]
-    paths: [.github/workflows/session54.yml, research/proof_labs/session54_sha11.py]
+    paths: [.github/workflows/session54.yml, research/proof_labs/session54_sha11.py, research/proof_labs/session54_mellin.py, research/proof_labs/session54_endpoints.py]
 permissions:
   contents: read
 jobs:
@@ -14,6 +16,8 @@ jobs:
         with:
           persist-credentials: false
       - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends pari-gp
+      - run: python3 -I -B research/proof_labs/session54_mellin.py
+      - run: python3 -I -B research/proof_labs/session54_endpoints.py
       - name: Cross-check every Euler coefficient and both metadata validators
         run: |
           gp -q -f research/harness/pari_fourier_6000.gp > /tmp/pari.txt
@@ -30,7 +34,7 @@ jobs:
           python3 -I -B research/harness/test_validate.py
           python3 -I -B research/harness/validate_full_review.py
   bound:
-    if: github.event_name == 'pull_request' || contains(github.event.head_commit.message, '[run-sha11]')
+    if: github.event.action == 'opened' || github.event.action == 'reopened' || contains(github.event.head_commit.modified, 'research/proof_labs/session54_sha11.py') || contains(github.event.head_commit.message, '[run-sha11]')
     runs-on: ubuntu-24.04
     timeout-minutes: 22
     steps:
