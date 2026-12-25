@@ -20,6 +20,7 @@ jobs:
           timeout 300 docker pull sagemath/sagemath:10.6@sha256:19995db6194f4a4bab18ce9a88556fd15b9ed5e916b4504fefe618a7796ddbdb
           docker image inspect --format '{{json .RepoDigests}}' sagemath/sagemath:10.6@sha256:19995db6194f4a4bab18ce9a88556fd15b9ed5e916b4504fefe618a7796ddbdb
           docker image inspect --format '{{.Id}}' sagemath/sagemath:10.6@sha256:19995db6194f4a4bab18ce9a88556fd15b9ed5e916b4504fefe618a7796ddbdb > /tmp/sage-image.txt
+      - run: python3 -I -B research/proof_labs/session55_local.py
       - name: Trace primary bound
         shell: bash
         run: |

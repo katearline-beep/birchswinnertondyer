@@ -13,9 +13,18 @@ if E.real_components() != 2 or E.ap(p) != -6 or E.conductor() != 234446:
 M = E.modular_symbol(sign=1, implementation="num")
 
 @lru_cache(None)
+def table(modulus):
+    values = M.all_values_for_one_denominator(modulus,1)
+    if len(values) != modulus - modulus//p:
+        raise ValueError("incomplete cusp set")
+    if any(values[1-x] != v for x,v in values.items()):
+        raise ValueError("plus symmetry")
+    print("SYMBOLS", modulus, len(values), flush=True)
+    return values
+
 def symbol(a, modulus):
     b = a % modulus
-    value = QQ(M(QQ(min(b, modulus-b))/modulus))
+    value = QQ(table(modulus)[QQ(b)/modulus])
     if value.denominator() % p == 0:
         raise ValueError("nonintegral symbol at 11")
     return F(value)
@@ -43,7 +52,7 @@ if valid([0]*5) or valid([0,0,1,0,1]):
 for layer in (2,3):
     r = moments(layer,12)
     print("MOMENTS",layer,r,flush=True)
-    if not valid(r):
+    if not valid(r) or r[4] != 2:
         raise ValueError("no isolated fourth unit")
     if layer == 2:
         baseline = r
