@@ -987,6 +987,35 @@
           "evidence": "Four independent points plus the Dec 19 external forward rank inequality imply exact L''(1)=0. With the signed Mellin bound the analytic and algebraic ranks equal four, and 8.815 < L^(4)(1)/24 < 9.073. This is conditional on external work and the analytic inputs."
         }
       ]
+    },
+    {
+      "id": "LF-025",
+      "experiment_id": "EX-028",
+      "title": "A separation bound for the normalized Taylor coefficient",
+      "known_baseline": "A conditional order-four result permits normalization using the full period and regulator.",
+      "missing_arrow": "The ratio interval gives neither an exact identification with the order of Sha nor a proof of trivial Sha. External rank formalization has not been independently replayed.",
+      "hypothetical_bridge": "An independent denominator bound of 10^15 would force the normalized ratio to equal one, leaving Sha to check separately.",
+      "if_then_statement": "IF R has a positive denominator at most 10^15 THEN this strict interval forces R=1, without identifying R with Sha.",
+      "would_unlock": "An exact value for the ratio only if the independent denominator premise is established.",
+      "unverified_dependencies": "No independent bounded-denominator theorem has been supplied. All external rank inputs remain explicit.",
+      "negative_control": "Index-three lattice changes the determinant by nine. Omitting one real component doubles the ratio. Both wrong normalizations must exclude one.",
+      "next_decisive_test": "Audit all-prime arithmetic bounds for Sha or an independent rationality and denominator theorem for the normalized ratio.",
+      "kill_criterion": "Reject a predicted integer as proof of integrality, triviality of Sha or the leading-term identity. Reject using the desired identity to bound the denominator.",
+      "source": "https://doi.org/10.1137/130932132",
+      "test_path": "research/proof_labs/session57_refined.py",
+      "gate": "G2",
+      "decision": "active",
+      "proof_status": "speculative",
+      "novelty_status": "unverified",
+      "reviewed": false,
+      "not_unlocked": "The complete leading coefficient formula and trivial Sha are not proved.",
+      "decision_log": [
+        {
+          "date": "2026-12-25",
+          "outcome": "active",
+          "evidence": "Given algebraic rank four, B=((4,3),(5,-2),(6,-1),(8,7)) generates E(Q) and the Session 56 lattice has index three. Under C-0054 vanishing and the analytic inputs the normalized BSD ratio is within 10^-15 of one. This isolates one as the only integer candidate."
+        }
+      ]
     }
   ]
 }
