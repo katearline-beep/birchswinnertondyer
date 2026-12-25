@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "review_id": "WPR-2026-11-21-01",
-  "reviewed_on": "2026-11-21",
-  "next_due_on": "2026-11-27",
+  "review_id": "WPR-2026-12-25-01",
+  "reviewed_on": "2026-12-25",
+  "next_due_on": "2027-01-01",
   "reviewer_type": "ai_assisted_unreviewed",
-  "review_kind": "whole_problem_51_claim_original_sha2_two_descent_independent_rank_lower_audit",
+  "review_kind": "whole_problem_52_claim_completed_mellin_bound",
   "project": "Birch–Swinnerton-Dyer conjecture for elliptic curves over Q",
   "target_curve": "234446.a1",
   "goal_general": "For every elliptic curve over Q prove equality of Mordell–Weil rank and complex L-function order of vanishing, and the full normalized leading coefficient formula with Sha finiteness.",
@@ -69,7 +69,8 @@
     "C-0048",
     "C-0049",
     "C-0050",
-    "C-0051"
+    "C-0051",
+    "C-0052"
   ],
   "reviewed_prs": [
     "#24",
@@ -110,10 +111,11 @@
     "#79",
     "#80",
     "#81",
-    "#96"
+    "#96",
+    "#97"
   ],
-  "previous_review_id": "WPR-2026-11-20-01",
-  "mathematical_breakthrough_since_previous": "A bounded directly relevant arithmetic BSD-component implication for the ORIGINAL elliptic curve, C-0051: exact four-prime 11-reduction determinant5 proves rank E(Q)>=4 without a rank database; independently executed PARI and eclib 2-Selmer descents both return dim Sel_2(E/Q)=4, so rank=4 and Sha(E/Q)[2^infinity]=0 by the standard Kummer exact sequence. Real controls 571a1 (rank0, Sel2=2) and 389a1 (rank2, Sel2=2) pass. Actual Github Actions full certificate run44926513944/job136913681055 and latest prior-head run44926575829/job136913865628. This may already be known via Cremona 2-descent, claims no novelty and has no external arithmetic geometer review. NO new implication toward the original complex L''(E,1)=0 or general BSD.",
+  "previous_review_id": "WPR-2026-11-21-01",
+  "mathematical_breakthrough_since_previous": "Under the modular and sign inputs, 15598 ≤ Λ⁽⁴⁾(1) ≤ 17486 on E=234446.a1. Together with C-0051's rank lower bound and the analytic-rank-zero theorem this restricts analytic rank to {2,4}. Exact L'' vanishing remains open.",
   "new_proven_bridge_evidence": [],
   "evidence_classes": [
     {
@@ -359,6 +361,10 @@
     {
       "category": "existing_algebraic_theory",
       "statement": "Classical exact sequence E(Q)/2E(Q)→Sel_2(E/Q)→Sha(E/Q)[2] proves original Sha 2-torsion vanishes once the certified Selmer dimension equals the independent Mordell–Weil rank4; a 2-primary torsion element would have nonzero order-two multiple."
+    },
+    {
+      "category": "provisional_computational_certificate",
+      "statement": "Under the modular and sign inputs, 15598 ≤ Λ⁽⁴⁾(1) ≤ 17486 on E=234446.a1. Together with C-0051's rank lower bound and the analytic-rank-zero theorem this restricts analytic rank to {2,4}. Exact L'' vanishing remains open."
     }
   ],
   "deepest_open_implication": "Exact original complex second central derivative L''(E,1)=0 on the focal algebraic rank-four elliptic curve is UNPROVED; no established characteristic-zero theorem converts our anticyclotomic 11-adic Bockstein or finite arithmetic to this complex vanishing. Nonzero fourth complex derivative, original Sha at odd primes, total finiteness and leading coefficient also remain open. C0051 only establishes original Sha[2^infinity]=0 and rational rank four.",
@@ -398,10 +404,10 @@
     {
       "track": "H5",
       "decision": "diagnostic",
-      "last_evidence": "Original E's L'' remains numerically very close to zero and L'''' appears nonzero; separately, C-0009 supports the -7 twist L'(1) using 6,000 rigorously bounded rational terms with independent PARI coefficient verification. No original complex L'' zero proven.",
+      "last_evidence": "Under the modular and sign inputs, 15598 ≤ Λ⁽⁴⁾(1) ≤ 17486 on E=234446.a1. Together with C-0051's rank lower bound and the analytic-rank-zero theorem this restricts analytic rank to {2,4}. Exact L'' vanishing remains open.",
       "missing_bridge": "A proof of exact vanishing of L''; arbitrary additional floating precision cannot provide it.",
       "falsifier": "Rank-two control or changed arithmetic model breaks apparent stability; numerical near-zero is never exact zero.",
-      "next_test": "Diagnostic only: no precision-only L'' work. Consider a validated fourth-derivative nonzero interval only after exact original L'' zero is proved."
+      "next_test": "Check the original L'' vanishing implication independently of the completed fourth derivative."
     },
     {
       "track": "H6",
@@ -412,13 +418,13 @@
       "next_test": "Remain parked: require a well-defined characteristic-zero projector with a source-matched complex period/derivative comparison and rank-two negative control."
     }
   ],
-  "selected_next_experiment": "Define a FULL ordinary classical 11-Selmer upper-bound certificate for the original curve E/Q, not the -7 twist; source-audit a practical complete 11-descent or dual bound, list all local 11-Kummer conditions and show dimension ≤4, with explicit arithmetic representatives and independent validation. Use already certified twist Sel11 dimension1 only via typed quadratic decomposition over K. Do not confuse Sage 2-Selmer routine, auxiliary class-group 11-rank, or finite Bockstein calculation with full original 11-Selmer.",
+  "selected_next_experiment": "Audit cyclotomic Sha bounds at 11 and independently review the exact complex second-derivative obstruction. No precision-only promotion.",
   "selected_experiment_kill_criterion": "If no complete original 11-Selmer upper bound is supplied by a rigorously correct algorithm/theorem with all local conditions and proof provenance, report original Sha[11] UNDETERMINED, and stop adding unrelated local precision, Kummer field degrees or finite-quotient ranks. A failed/timeout expensive 11-descent is inconclusive. Any proposed analytic rank conclusion must additionally furnish an exact COMPLEX L''(E,1) bridge.",
   "conservative_next_lemma": "Completed: actual exact finite-field 11-primary reduction matrix of four rational MW points has determinant 5 mod11; #E(F3)=7 excludes rational 2/11 torsion. Two independent complete 2-Selmer implementations yield dimension4, hence rank E(Q)=4 and Sha(E/Q)[2^infinity]=0 by Selmer exact sequence. This is an internally verified special case, not a new general theorem.",
   "credible_leapfrog": "Try a fully audited original eleven-Selmer descent or arithmetic dual upper bound giving dim_F11 Sel_11(E/Q)<=4. Combined with the existing four independent rational points this would prove original Sha(E/Q)[11^infinity]=0; do not infer the positive Selmer bound from the already computed twist negative line.",
   "speculative_wild_option": "Find a genuine characteristic-zero higher Gross–Zagier/Beilinson–Bloch formula that outputs the exact complex third derivative L'''(E/K,1) and can rigorously force its zero from a verified geometric cycle identity. Combined with the source-bounded nonzero -7 twist derivative, this would imply the missing original L''(E,1)=0. No such applicable theorem has been established.",
   "deprioritized_work": "Park further auxiliary torsion-field class group extensions, additional 11-adic digits and synthetic affine group-size estimates unless they are connected by explicit proved maps into a complete original 11-Selmer upper bound, exact derived Selmer height, or the original complex derivative. Preserve past finite arithmetic as reproducible diagnostics, not proof of BSD analytic rank.",
-  "negative_control_reviewed": "Real Sage controls 571a1 rank0 with Sel2 dimension2 due to nontrivial Sha[2] and 389a1 rank2 Sel2 dimension2, both passing independent PARI and eclib backends, rule out confusing Mordell–Weil rank and complete Selmer rank. Four-prime 11-reduction determinant5, duplicated-row determinant0 and mutated-residue failure independently verify rational rank lower bound. Explicitly reject the wrong inference from twist Sel11 dimension1 to original Sel11 upper4 and reject numeric complex L''≈0 as exact zero.",
+  "negative_control_reviewed": "The zero Fourier sequence must fail positivity on the very same interval implementation. The final outward padding gives [-1,1].",
   "sources": [
     "CLAIMS.md",
     "research/strategy/HIGH_UPSIDE_PORTFOLIO.md",
@@ -591,9 +597,12 @@
     "research/proof_labs/SESSION53_ORIGINAL_SHA2_SELMER_PROOF_GATE.md",
     "research/proof_labs/session53_independent_rank4_reductions.py",
     "research/proof_labs/sage_original_sha2_descent_gate.py",
-    "research/reviews/2026-11-21-whole-problem.md"
+    "research/reviews/2026-11-21-whole-problem.md",
+    "research/proof_labs/session54_mellin.py",
+    "research/reviews/2026-12-25-whole-problem.md",
+    "research/proof_labs/session54_sha11.py"
   ],
-  "journal_path": "research/reviews/2026-11-21-whole-problem.md",
+  "journal_path": "research/reviews/2026-12-25-whole-problem.md",
   "not_established": [
     "No proof of the general Birch–Swinnerton-Dyer conjecture for every elliptic curve over Q, including analytic/algebraic rank equality.",
     "No exact original complex vanishing L''(234446.a1,1)=0 has been proved; its arithmetic p-adic analogues do not suffice.",
@@ -626,6 +635,6 @@
     "#4",
     "#3"
   ],
-  "git_baseline_head": "cdae3ed5eb6dd69c52e7de401fbbdf557289b896",
-  "baseline_checked_at": "2026-11-21"
+  "git_baseline_head": "3c2ca0bdda715cbf5484c3dbe1719bd3e2793cbd",
+  "baseline_checked_at": "2026-12-25"
 }

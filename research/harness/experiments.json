@@ -1303,6 +1303,42 @@
           "reference": "https://passagemath.org/docs/10.6/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/ell_rational_field.html"
         }
       ]
+    },
+    {
+      "id": "EX-025",
+      "claim_ids": [
+        "C-0052"
+      ],
+      "status": "conditionally_supported",
+      "human_reviewed": false,
+      "question": "Does the signed fourth completed Mellin moment rule out order at least six on 234446.a1?",
+      "decisive_observation": "Under the modular and sign inputs, 15598 ≤ Λ⁽⁴⁾(1) ≤ 17486 on E=234446.a1. Together with C-0051's rank lower bound and the analytic-rank-zero theorem this restricts analytic rank to {2,4}. Exact L'' vanishing remains open.",
+      "negative_control": "The zero Fourier sequence must fail positivity on the very same interval implementation. The final outward padding gives [-1,1].",
+      "stop_condition": "If zero lies within the padded bounds, report inconclusive.",
+      "dependencies": [
+        "Standard modularity, conductor, root number and Euler factors",
+        "Correct decimal rounding and Hasse bound"
+      ],
+      "commands": [
+        "python3 -I -B research/proof_labs/session54_mellin.py"
+      ],
+      "artifacts": [
+        "research/proof_labs/session54_mellin.py",
+        "research/reviews/2026-12-25-whole-problem.md"
+      ],
+      "nonclaims": [
+        "No exact L'' vanishing or leading coefficient formula."
+      ],
+      "cross_disciplines": [
+        {
+          "discipline": "Validated quadrature",
+          "kind": "exact_math",
+          "mechanism": "Bound products by monotone endpoints and signed integer enclosures.",
+          "proof_boundary": "The completed fourth derivative alone cannot distinguish order two from four.",
+          "validating_test": "research/proof_labs/session54_mellin.py",
+          "reference": "https://docs.python.org/3/library/decimal.html"
+        }
+      ]
     }
   ]
 }
