@@ -934,7 +934,7 @@
       "would_unlock": "Control the entire original rational 11-Selmer group by Mordell–Weil classes.",
       "unverified_dependencies": "Review Sage 10.6 normalization and precision and the Galois image check independently.",
       "negative_control": "Reject an incorrect control exponent for 389a1 or a mismatch in the conductor and trace.",
-      "next_decisive_test": "Reconstruct the cyclotomic leading term and regulator normalization from the implementation.",
+      "next_decisive_test": "External review of the cyclotomic coefficient, normalization and theorem inputs before any unconditional promotion.",
       "kill_criterion": "Withdraw vanishing if the upper bound or its assumptions fail independent review.",
       "source": "https://doc.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/sha_tate.html",
       "test_path": "research/proof_labs/session54_sha11.py",
@@ -951,6 +951,11 @@
           "date": "2026-12-25",
           "outcome": "active",
           "evidence": "Sage reported exponent zero in job 160244449666. Independent review pending."
+        },
+        {
+          "date": "2026-12-25",
+          "outcome": "active",
+          "evidence": "Sage's trace and a separate numerical-symbol calculation agree on [T⁴]L ≡ 2 mod 11. Levels 121 and 1331 agree and the squared generator gives 7. The normalized algebraic factor is 2 mod 11."
         }
       ]
     }
