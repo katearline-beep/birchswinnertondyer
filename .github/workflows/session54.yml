@@ -1,0 +1,29 @@
+name: Session54 original Sha at 11
+on:
+  push:
+    branches: [research/session54-rank-and-sha11]
+    paths: [.github/workflows/session54.yml, research/proof_labs/session54_sha11.py]
+permissions:
+  contents: read
+jobs:
+  bound:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - name: Checkout immutable GitHub action
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Fetch pinned official Sage 10.6 container
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout 300 docker pull sagemath/sagemath:10.6@sha256:19995db6194f4a4bab18ce9a88556fd15b9ed5e916b4504fefe618a7796ddbdb
+          docker image inspect --format '{{json .RepoDigests}}' sagemath/sagemath:10.6@sha256:19995db6194f4a4bab18ce9a88556fd15b9ed5e916b4504fefe618a7796ddbdb
+          docker image inspect --format '{{.Id}}' sagemath/sagemath:10.6@sha256:19995db6194f4a4bab18ce9a88556fd15b9ed5e916b4504fefe618a7796ddbdb > /tmp/sage-image.txt
+      - name: Test p-primary bound
+        shell: bash
+        run: |
+          set -euo pipefail
+          image_id=$(cat /tmp/sage-image.txt)
+          timeout --signal=TERM --kill-after=15s 900 docker run --rm --memory=6g --memory-swap=6g --cpus=2 --network=none -e HOME=/tmp -v "$PWD:/work:ro" -w /work --entrypoint /home/sage/sage/sage "$image_id" -python research/proof_labs/session54_sha11.py
