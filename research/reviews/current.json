@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "review_id": "WPR-2026-12-25-01",
+  "review_id": "WPR-2026-12-25-02",
   "reviewed_on": "2026-12-25",
   "next_due_on": "2027-01-01",
   "reviewer_type": "ai_assisted_unreviewed",
-  "review_kind": "whole_problem_53_claim_mellin_and_original_sha11",
+  "review_kind": "whole_problem_53_claim_cyclotomic_normalization_review",
   "project": "Birch–Swinnerton-Dyer conjecture for elliptic curves over Q",
   "target_curve": "234446.a1",
   "goal_general": "For every elliptic curve over Q prove equality of Mordell–Weil rank and complex L-function order of vanishing, and the full normalized leading coefficient formula with Sha finiteness.",
@@ -113,10 +113,11 @@
     "#80",
     "#81",
     "#96",
-    "#97"
+    "#97",
+    "#98"
   ],
-  "previous_review_id": "WPR-2026-11-21-01",
-  "mathematical_breakthrough_since_previous": "Under the modular and sign inputs, 15598 ≤ Λ⁽⁴⁾(1) ≤ 17486 on E=234446.a1. Together with C-0051's rank lower bound and the analytic-rank-zero theorem this restricts analytic rank to {2,4}. Exact L'' vanishing remains open. Sage 10.6 p_primary_bound(11) returned e=0 on 234446.a1. Accepting the documented upper bound gives trivial 11-primary Sha and, with C-0051, original 11-Selmer dimension four.",
+  "previous_review_id": "WPR-2026-12-25-01",
+  "mathematical_breakthrough_since_previous": "Conditional on the verified cyclotomic fourth unit and the stated ordinary comparison theorems, the characteristic ideal and the analytic ideal over Z_11[[T]] both equal (T^4). Integrality gives trivial 11-primary Sha without requiring Sage's exact regulator determinant. No new bridge to exact complex vanishing.",
   "new_proven_bridge_evidence": [],
   "evidence_classes": [
     {
@@ -370,6 +371,10 @@
     {
       "category": "provisional_computational_certificate",
       "statement": "Sage 10.6 p_primary_bound(11) returned e=0 on 234446.a1. Accepting the documented upper bound gives trivial 11-primary Sha and, with C-0051, original 11-Selmer dimension four."
+    },
+    {
+      "category": "conditional_published_theorem",
+      "statement": "Conditional on the verified cyclotomic fourth unit and the stated ordinary comparison theorems, the characteristic ideal and the analytic ideal over Z_11[[T]] both equal (T^4). Integrality gives trivial 11-primary Sha without requiring Sage's exact regulator determinant."
     }
   ],
   "deepest_open_implication": "Exact original complex second central derivative L''(E,1)=0 on the focal algebraic rank-four elliptic curve is UNPROVED; no established characteristic-zero theorem converts our anticyclotomic 11-adic Bockstein or finite arithmetic to this complex vanishing. Nonzero fourth complex derivative, original Sha at odd primes, total finiteness and leading coefficient also remain open. C0051 only establishes original Sha[2^infinity]=0 and rational rank four.",
@@ -377,10 +382,10 @@
     {
       "track": "H1",
       "decision": "active_prioritized",
-      "last_evidence": "Sage 10.6 p_primary_bound(11) returned e=0 on 234446.a1. Accepting the documented upper bound gives trivial 11-primary Sha and, with C-0051, original 11-Selmer dimension four.",
+      "last_evidence": "Sage's trace and a separate numerical-symbol calculation agree on [T⁴]L ≡ 2 mod 11. Levels 121 and 1331 agree and the squared generator gives 7. The normalized algebraic factor is 2 mod 11.",
       "missing_bridge": "A genuinely arithmetically realized nonabelian finite quotient with evaluated rho,ell,c0,c1 for x=P2-2P1; all Galois relations, original ramification support, ordinary Greenberg local restrictions and actual [10]Q Shapiro comparison. Beyond that, a noncircular original COMPLEX L'' comparison.",
       "falsifier": "Reject any candidate killing the C0050 Frobenius commutator, failing a defining Galois relation, or lacking a source-matched local map. Oct30 toy G=<h,g | [h,[h,g]]=1> demonstrates that passing first noncommutativity cannot force a second lift. Do not claim global impossibility from this toy. Nov20 simultaneous affine-system gluing countermodel: each pair feasible but full system inconsistent; must assemble a single actual arithmetic matrix.",
-      "next_test": "Independently audit the Sage 10.6 Stein–Wuthrich computation and theorem hypotheses before promotion."
+      "next_test": "External review of the cyclotomic coefficient, normalization and theorem inputs before any unconditional promotion."
     },
     {
       "track": "H2",
@@ -423,13 +428,13 @@
       "next_test": "Remain parked: require a well-defined characteristic-zero projector with a source-matched complex period/derivative comparison and rank-two negative control."
     }
   ],
-  "selected_next_experiment": "Independently audit the Sage 10.6 Stein–Wuthrich computation and theorem hypotheses before promotion.",
-  "selected_experiment_kill_criterion": "If no complete original 11-Selmer upper bound is supplied by a rigorously correct algorithm/theorem with all local conditions and proof provenance, report original Sha[11] UNDETERMINED, and stop adding unrelated local precision, Kummer field degrees or finite-quotient ranks. A failed/timeout expensive 11-descent is inconclusive. Any proposed analytic rank conclusion must additionally furnish an exact COMPLEX L''(E,1) bridge.",
+  "selected_next_experiment": "Require a theorem linking the original complex second derivative to rank four. Audit the exact implication before further computations.",
+  "selected_experiment_kill_criterion": "Reject comparisons involving only cyclotomic orders or an assumed higher-rank BSD identity without an independently proved complex vanishing theorem.",
   "conservative_next_lemma": "Completed: actual exact finite-field 11-primary reduction matrix of four rational MW points has determinant 5 mod11; #E(F3)=7 excludes rational 2/11 torsion. Two independent complete 2-Selmer implementations yield dimension4, hence rank E(Q)=4 and Sha(E/Q)[2^infinity]=0 by Selmer exact sequence. This is an internally verified special case, not a new general theorem.",
   "credible_leapfrog": "Try a fully audited original eleven-Selmer descent or arithmetic dual upper bound giving dim_F11 Sel_11(E/Q)<=4. Combined with the existing four independent rational points this would prove original Sha(E/Q)[11^infinity]=0; do not infer the positive Selmer bound from the already computed twist negative line.",
   "speculative_wild_option": "Find a genuine characteristic-zero higher Gross–Zagier/Beilinson–Bloch formula that outputs the exact complex third derivative L'''(E/K,1) and can rigorously force its zero from a verified geometric cycle identity. Combined with the source-bounded nonzero -7 twist derivative, this would imply the missing original L''(E,1)=0. No such applicable theorem has been established.",
   "deprioritized_work": "Park further auxiliary torsion-field class group extensions, additional 11-adic digits and synthetic affine group-size estimates unless they are connected by explicit proved maps into a complete original 11-Selmer upper bound, exact derived Selmer height, or the original complex derivative. Preserve past finite arithmetic as reproducible diagnostics, not proof of BSD analytic rank.",
-  "negative_control_reviewed": "The zero Fourier sequence must fail positivity on the very same interval implementation. The final outward padding gives [-1,1].",
+  "negative_control_reviewed": "Reject zero moment, nonzero lower residue, wrong fourth unit, insufficient precision or inconsistent generator change.",
   "sources": [
     "CLAIMS.md",
     "research/strategy/HIGH_UPSIDE_PORTFOLIO.md",
@@ -605,9 +610,14 @@
     "research/reviews/2026-11-21-whole-problem.md",
     "research/proof_labs/session54_mellin.py",
     "research/reviews/2026-12-25-whole-problem.md",
-    "research/proof_labs/session54_sha11.py"
+    "research/proof_labs/session54_sha11.py",
+    "research/reviews/2026-12-25-whole-problem-02.md",
+    "research/proof_labs/session55_audit.py",
+    "research/proof_labs/session55_moments.py",
+    "research/proof_labs/session55_local.py",
+    "https://wstein.org/papers/mcom2649-iwasawa-alg.pdf"
   ],
-  "journal_path": "research/reviews/2026-12-25-whole-problem.md",
+  "journal_path": "research/reviews/2026-12-25-whole-problem-02.md",
   "not_established": [
     "No proof of the general Birch–Swinnerton-Dyer conjecture for every elliptic curve over Q, including analytic/algebraic rank equality.",
     "No exact original complex vanishing L''(234446.a1,1)=0 has been proved; its arithmetic p-adic analogues do not suffice.",
@@ -640,6 +650,6 @@
     "#4",
     "#3"
   ],
-  "git_baseline_head": "3c2ca0bdda715cbf5484c3dbe1719bd3e2793cbd",
+  "git_baseline_head": "b6447fe9d771c47d9e61e2ab99898d1e2d72a79b",
   "baseline_checked_at": "2026-12-25"
 }
