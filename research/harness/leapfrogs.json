@@ -895,6 +895,64 @@
           "evidence": "C0051 actual rank4 and original Sha 2-primary zero certified by two maintained Sage 2-descent engines plus independent four-prime arithmetic, GitHub run44926513944. This new directly relevant arithmetic result does not provide a full original 11-Selmer bound; the next leapfrog remains explicitly speculative."
         }
       ]
+    },
+    {
+      "title": "Completed fourth moment as an analytic rank ceiling",
+      "known_baseline": "Positive algebraic rank and sign plus exclude analytic orders zero and one.",
+      "missing_arrow": "Numerical evidence alone cannot exclude every order above four.",
+      "hypothetical_bridge": "A signed interval for the fourth completed derivative can bound the order directly.",
+      "if_then_statement": "IF the enclosures exclude zero THEN the complex analytic rank is at most four.",
+      "would_unlock": "Reduce the possible analytic ranks to exactly two candidates.",
+      "unverified_dependencies": "Review Fricke normalization, modularity inputs and endpoint error analysis independently.",
+      "negative_control": "A zero sequence must yield a padded interval containing zero.",
+      "next_decisive_test": "Review the signed tails and independently verify the completed Mellin identity.",
+      "kill_criterion": "Discard the rank ceiling if the interval crosses zero after any correction.",
+      "source": "https://www.pdmi.ras.ru/~lowdimma/BSD/Milne-Ell_curves-2006.pdf",
+      "test_path": "research/proof_labs/session54_mellin.py",
+      "id": "LF-022",
+      "experiment_id": "EX-025",
+      "gate": "G2",
+      "decision": "active",
+      "proof_status": "speculative",
+      "novelty_status": "unverified",
+      "reviewed": false,
+      "not_unlocked": "The exact original complex second derivative and general BSD remain unresolved.",
+      "decision_log": [
+        {
+          "date": "2026-12-25",
+          "outcome": "active",
+          "evidence": "The fine mesh returned [15598,17486] and PARI matched 2048 coefficients."
+        }
+      ]
+    },
+    {
+      "title": "Original 11-primary bound via Stein and Wuthrich",
+      "known_baseline": "C-0051 gives rank four and no rational 11-torsion.",
+      "missing_arrow": "A verified upper bound for the full original 11-primary Sha is needed.",
+      "hypothetical_bridge": "Use Kato's divisibility through Sage's primary bound, then apply the Kummer exact sequence.",
+      "if_then_statement": "IF the returned zero exponent is valid THEN the original 11-Selmer dimension equals four.",
+      "would_unlock": "Control the entire original rational 11-Selmer group by Mordell–Weil classes.",
+      "unverified_dependencies": "Review Sage 10.6 normalization and precision and the Galois image check independently.",
+      "negative_control": "Reject an incorrect control exponent for 389a1 or a mismatch in the conductor and trace.",
+      "next_decisive_test": "Reconstruct the cyclotomic leading term and regulator normalization from the implementation.",
+      "kill_criterion": "Withdraw vanishing if the upper bound or its assumptions fail independent review.",
+      "source": "https://doc.sagemath.org/html/en/reference/arithmetic_curves/sage/schemes/elliptic_curves/sha_tate.html",
+      "test_path": "research/proof_labs/session54_sha11.py",
+      "id": "LF-023",
+      "experiment_id": "EX-026",
+      "gate": "G2",
+      "decision": "active",
+      "proof_status": "speculative",
+      "novelty_status": "unverified",
+      "reviewed": false,
+      "not_unlocked": "The exact original complex second derivative and general BSD remain unresolved.",
+      "decision_log": [
+        {
+          "date": "2026-12-25",
+          "outcome": "active",
+          "evidence": "Sage reported exponent zero in job 160244449666. Independent review pending."
+        }
+      ]
     }
   ]
 }
