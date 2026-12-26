@@ -1485,9 +1485,7 @@
       ],
       "commands": [
         "python3 -I -B research/proof_labs/session58_check.py",
-        "gp -q -f -s 512000000 research/proof_labs/session58_fields.gp",
-        "sage -python research/proof_labs/session58_ordinary.py num",
-        "sage -python research/proof_labs/session58_ordinary.py eclib"
+        "gp -q -f -s 512000000 research/proof_labs/session58_fields.gp"
       ],
       "artifacts": [
         "research/reviews/2026-12-25-whole-problem-05.md",

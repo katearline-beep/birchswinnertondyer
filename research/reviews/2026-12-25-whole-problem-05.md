@@ -111,3 +111,17 @@ The [December 19 finiteness manuscript](https://github.com/openai/math/blob/25d6
 ## Whole-problem review
 
 H1 prioritizes the uniform divisibility obstruction. H2 retains its height analysis. The octic certification is a separate descent target. H3 retains the independent complex comparison of #99–100 and the denominator question. H4 and H6 remain parked. H5 remains diagnostic. No new analytic vanishing, unconditional finiteness or general BSD result is claimed.
+
+### Separate local check at the split multiplicative prime
+
+At p=117223 we have −c₆=232605, a square mod p, and ordₚ(Δ)=1. Inverting j=q⁻¹+744+196884q+… gives q/p ≡ 11537375136 mod p². With logₚ(p)=0 the normalized Tate factor logₚ(q)/logₚ(1+p) is **114055 mod p**, a unit. See [Stein–Wuthrich, Theorem 6.1](https://wstein.org/papers/mcom2649-iwasawa-alg.pdf). This removes one valuation term only. The regulator and split multiplicative exceptional zero require separate treatment.
+
+```python
+p = 117223
+assert pow(232605,(p-1)//2,p) == 1
+u = 4*pow(3801,-3,p*p) % (p*p)
+q = p*((u+744*p*u*u) % (p*p))
+assert q//p == 11537375136
+assert (3801**3*q-4*p*(1+744*q+196884*q*q)) % p**3 == 0
+assert pow(q//p,p-1,p*p) == pow(1+p,114055*(p-1),p*p)
+```
