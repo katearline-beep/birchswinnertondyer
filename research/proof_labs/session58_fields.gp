@@ -16,6 +16,7 @@ audit(A)={
   d=sum(j=1,#v,v[j]%3==0);
   print("FIELD ",poldegree(B)," signature=",C.sign," disc=",C.disc," cyc=",v," roots=",C.tu[1]," rank3=",d);
   forprime(p=2,5,print("SPLIT ",p," ",apply(z->[z[3],z[4]],idealprimedec(C,p))));
+  if(poldegree(B)==8 && (C.sign[1]!=2 || C.sign[2]!=3 || C.cyc!=[3,3] || C.tu[1]!=2 || #idealprimedec(C,3)!=1),error("octic data"));
   print("GRH CONDITIONAL ",poldegree(B));
   return(d)
 };

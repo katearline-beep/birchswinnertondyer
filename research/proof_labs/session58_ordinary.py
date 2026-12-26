@@ -63,15 +63,24 @@ def row(p, digits=1):
         values.append(int(x[4]))
     return values
 
+from runpy import run_path
+from pathlib import Path
+expected = run_path(str(Path(__file__).with_name("session58_check.py")))["ROWS"]
+observed = {}
 for q in prime_range(5,101):
     p = int(q)
     values = row(p)
     print("RAW THEN ORDINARY",p,E.ap(p),values,flush=True)
     if not values[0]:
-        if p>7:
-            print("UNRESOLVED",p,flush=True)
-            continue
+        if p!=7 or values != [0,0]:
+            raise ValueError("unresolved first level")
         lifted = row(p,2)
         if [v%p for v in lifted]!=values:
             raise ValueError("level mismatch")
         print("LIFT",p,lifted,flush=True)
+
+        values = lifted
+    observed[p]=(int(E.ap(p)),values[0],values[1] if len(values)>1 else None)
+if observed!=expected:
+    raise ValueError("coefficient table mismatch")
+print("PASS",mode,len(observed))
