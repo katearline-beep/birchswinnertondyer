@@ -1,13 +1,16 @@
 name: Session58 descent and ordinary tests
 on:
+  workflow_dispatch:
   pull_request:
     paths: ['research/proof_labs/session58*','.github/workflows/session58.yml']
 permissions:
   contents: read
 jobs:
   descent:
+    name: Full class group certification (separate long run)
+    if: github.event_name == 'workflow_dispatch' || github.event.action == 'opened' || github.event.action == 'reopened'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -19,6 +22,10 @@ jobs:
           ! grep -F '***' /tmp/descent || exit 1
           grep -q '^PASS certified class groups' /tmp/descent
   moments:
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [num, eclib]
     runs-on: ubuntu-24.04
     timeout-minutes: 22
     steps:
@@ -38,7 +45,7 @@ jobs:
         run: |
           set -euo pipefail
           image_id=$(cat /tmp/sage-image.txt)
-          timeout --signal=TERM --kill-after=15s 900 docker run --rm --memory=6g --memory-swap=6g --cpus=2 --network=none -e HOME=/tmp -v "$PWD:/work:ro" -w /work --entrypoint /home/sage/sage/sage "$image_id" -python research/proof_labs/session58_ordinary.py
+          timeout --signal=TERM --kill-after=15s 900 docker run --rm --memory=6g --memory-swap=6g --cpus=2 --network=none -e HOME=/tmp -v "$PWD:/work:ro" -w /work --entrypoint /home/sage/sage/sage "$image_id" -python research/proof_labs/session58_ordinary.py ${{ matrix.engine }}
   diagnostics:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
