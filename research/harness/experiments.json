@@ -1466,6 +1466,48 @@
           "reference": "https://doi.org/10.1137/130932132"
         }
       ]
+    },
+    {
+      "id": "EX-029",
+      "claim_ids": [
+        "C-0056"
+      ],
+      "status": "conditionally_supported",
+      "human_reviewed": false,
+      "question": "Can two digits of a fourth moment exclude primary Sha without the complex leading formula?",
+      "decisive_observation": "Subject to the rank, theorem applications and symbol calculations, Sha[p] vanishes for all 23 primes from 5 through 97. The lift at 7 is 21 mod 49. Vanishing at 3 additionally needs the octic class-group upper bound.",
+      "negative_control": "The first residue at 7 vanishes. Reject treating this as evidence for nonzero Sha or as a determination modulo 49.",
+      "stop_condition": "Reject a cutoff without explicit constants on the same model, and any inference of uniform nonvanishing from a finite table.",
+      "dependencies": [
+        "C-0051 and the rational points",
+        "Kim–Kurihara Theorem 1.14 and Stein–Wuthrich Theorems 6.1 and 7.3",
+        "Schaefer–Stoll and conditional octic class data for 3"
+      ],
+      "commands": [
+        "python3 -I -B research/proof_labs/session58_check.py",
+        "gp -q -f -s 512000000 research/proof_labs/session58_fields.gp"
+      ],
+      "artifacts": [
+        "research/reviews/2026-12-25-whole-problem-05.md",
+        "research/proof_labs/session58_check.py",
+        "research/proof_labs/session58_fields.gp",
+        "research/proof_labs/session58_descent.gp",
+        "research/proof_labs/session58_ordinary.py",
+        ".github/workflows/session58.yml"
+      ],
+      "nonclaims": [
+        "There is no effective cutoff or uniform nonvanishing proof. The multiplicative prime 117223 and exact complex comparison also remain open."
+      ],
+      "cross_disciplines": [
+        {
+          "discipline": "Commutative algebra",
+          "kind": "exact_math",
+          "mechanism": "Project a finite-layer Fitting ideal onto a truncated group ring and use alternation to rule out length one.",
+          "proof_boundary": "There is no effective cutoff or uniform nonvanishing proof. The multiplicative prime 117223 and exact complex comparison also remain open.",
+          "validating_test": "research/proof_labs/session58_check.py",
+          "reference": "https://kurihara.math.keio.ac.jp/RefinedConjectures%28KimKuirhara%29.pdf"
+        }
+      ]
     }
   ]
 }

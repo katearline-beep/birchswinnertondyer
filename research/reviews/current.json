@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "review_id": "WPR-2026-12-25-04",
+  "review_id": "WPR-2026-12-25-05",
   "reviewed_on": "2026-12-25",
   "next_due_on": "2027-01-01",
   "reviewer_type": "ai_assisted_unreviewed",
-  "review_kind": "whole_problem_55_claim_refined_ratio_audit",
+  "review_kind": "whole_problem_56_claim_primary_obstruction_audit",
   "project": "Birch–Swinnerton-Dyer conjecture for elliptic curves over Q",
   "target_curve": "234446.a1",
   "goal_general": "For every elliptic curve over Q prove equality of Mordell–Weil rank and complex L-function order of vanishing, and the full normalized leading coefficient formula with Sha finiteness.",
@@ -73,7 +73,8 @@
     "C-0052",
     "C-0053",
     "C-0054",
-    "C-0055"
+    "C-0055",
+    "C-0056"
   ],
   "reviewed_prs": [
     "#24",
@@ -117,10 +118,11 @@
     "#96",
     "#97",
     "#98",
-    "#99"
+    "#99",
+    "#100"
   ],
-  "previous_review_id": "WPR-2026-12-25-03",
-  "mathematical_breakthrough_since_previous": "Given algebraic rank four, B=((4,3),(5,-2),(6,-1),(8,7)) generates E(Q) and the Session 56 lattice has index three. Under C-0054 vanishing and the analytic inputs the normalized BSD ratio is within 10^-15 of one. This isolates one as the only integer candidate.",
+  "previous_review_id": "WPR-2026-12-25-04",
+  "mathematical_breakthrough_since_previous": "Subject to the rank, theorem applications and symbol calculations, Sha[p] vanishes for all 23 primes from 5 through 97. The lift at 7 is 21 mod 49. Vanishing at 3 additionally needs the octic class-group upper bound.",
   "new_proven_bridge_evidence": [],
   "evidence_classes": [
     {
@@ -386,17 +388,21 @@
     {
       "category": "provisional_computational_certificate",
       "statement": "Given algebraic rank four, B=((4,3),(5,-2),(6,-1),(8,7)) generates E(Q) and the Session 56 lattice has index three. Under C-0054 vanishing and the analytic inputs the normalized BSD ratio is within 10^-15 of one. This isolates one as the only integer candidate."
+    },
+    {
+      "category": "provisional_computational_certificate",
+      "statement": "Subject to the rank, theorem applications and symbol calculations, Sha[p] vanishes for all 23 primes from 5 through 97. The lift at 7 is 21 mod 49. Vanishing at 3 additionally needs the octic class-group upper bound."
     }
   ],
-  "deepest_open_implication": "The ratio interval gives neither an exact identification with the order of Sha nor a proof of trivial Sha. External rank formalization has not been independently replayed.",
+  "deepest_open_implication": "There is no effective cutoff or uniform nonvanishing proof. The multiplicative prime 117223 and exact complex comparison also remain open.",
   "tracks": [
     {
       "track": "H1",
       "decision": "active_prioritized",
-      "last_evidence": "Sage's trace and a separate numerical-symbol calculation agree on [T⁴]L ≡ 2 mod 11. Levels 121 and 1331 agree and the squared generator gives 7. The normalized algebraic factor is 2 mod 11.",
-      "missing_bridge": "A genuinely arithmetically realized nonabelian finite quotient with evaluated rho,ell,c0,c1 for x=P2-2P1; all Galois relations, original ramification support, ordinary Greenberg local restrictions and actual [10]Q Shapiro comparison. Beyond that, a noncircular original COMPLEX L'' comparison.",
+      "last_evidence": "Subject to the rank, theorem applications and symbol calculations, Sha[p] vanishes for all 23 primes from 5 through 97. The lift at 7 is 21 mod 49. Vanishing at 3 additionally needs the octic class-group upper bound.",
+      "missing_bridge": "There is no effective cutoff or uniform nonvanishing proof. The multiplicative prime 117223 and exact complex comparison also remain open.",
       "falsifier": "Reject any candidate killing the C0050 Frobenius commutator, failing a defining Galois relation, or lacking a source-matched local map. Oct30 toy G=<h,g | [h,[h,g]]=1> demonstrates that passing first noncommutativity cannot force a second lift. Do not claim global impossibility from this toy. Nov20 simultaneous affine-system gluing countermodel: each pair feasible but full system inconsistent; must assemble a single actual arithmetic matrix.",
-      "next_test": "External review of the cyclotomic coefficient, normalization and theorem inputs before any unconditional promotion."
+      "next_test": "Extract an effective common threshold from the finiteness argument and independently certify the octic class-group bound."
     },
     {
       "track": "H2",
@@ -439,13 +445,13 @@
       "next_test": "Remain parked: require a well-defined characteristic-zero projector with a source-matched complex period/derivative comparison and rank-two negative control."
     }
   ],
-  "selected_next_experiment": "Audit all-prime arithmetic bounds for Sha or an independent rationality and denominator theorem for the normalized ratio.",
-  "selected_experiment_kill_criterion": "Reject a predicted integer as proof of integrality, triviality of Sha or the leading-term identity. Reject using the desired identity to bound the denominator.",
-  "conservative_next_lemma": "Independently verify saturation and the archimedean error estimates before any claim promotion.",
-  "credible_leapfrog": "Identify arithmetic evidence excluding additional primary components without using the BSD formula.",
-  "speculative_wild_option": "An independent denominator bound of 10^15 would force the normalized ratio to equal one, leaving Sha to check separately.",
-  "deprioritized_work": "Further numerical precision alone cannot establish an exact identity or exclude any additional prime in Sha.",
-  "negative_control_reviewed": "Index-three lattice changes the determinant by nine. Omitting one real component doubles the ratio. Both wrong normalizations must exclude one.",
+  "selected_next_experiment": "Extract an effective common threshold from the finiteness argument and independently certify the octic class-group bound.",
+  "selected_experiment_kill_criterion": "Reject a cutoff without explicit constants on the same model, and any inference of uniform nonvanishing from a finite table.",
+  "conservative_next_lemma": "Certify that the octic field has class group of 3-rank at most two without relying on a conditional bnfinit result.",
+  "credible_leapfrog": "Use prime-order classes to preserve the full period of every signed difference and seek effective bounds for a single fixed geometric model.",
+  "speculative_wild_option": "Seek a uniform nonvanishing theorem for the layer-two fourth moments outside a separately controllable exceptional set.",
+  "deprioritized_work": "Further digits of complex agreement cannot imply the missing integrality theorem. Avoid a larger prime sweep until there is a cutoff.",
+  "negative_control_reviewed": "The first residue at 7 vanishes. Reject treating this as evidence for nonzero Sha or as a determination modulo 49.",
   "sources": [
     "CLAIMS.md",
     "research/strategy/HIGH_UPSIDE_PORTFOLIO.md",
@@ -634,9 +640,16 @@
     "research/reviews/2026-12-25-whole-problem-04.md",
     "research/proof_labs/session57_refined.py",
     "research/proof_labs/session57_pari.gp",
-    "https://doi.org/10.1137/130932132"
+    "https://doi.org/10.1137/130932132",
+    "research/reviews/2026-12-25-whole-problem-05.md",
+    "research/proof_labs/session58_check.py",
+    "research/proof_labs/session58_fields.gp",
+    "research/proof_labs/session58_descent.gp",
+    "research/proof_labs/session58_ordinary.py",
+    ".github/workflows/session58.yml",
+    "https://kurihara.math.keio.ac.jp/RefinedConjectures%28KimKuirhara%29.pdf"
   ],
-  "journal_path": "research/reviews/2026-12-25-whole-problem-04.md",
+  "journal_path": "research/reviews/2026-12-25-whole-problem-05.md",
   "not_established": [
     "No independent replay of the December 19 rank proof.",
     "The companion Sha finiteness proof has not been independently verified here.",
@@ -667,6 +680,6 @@
     "#4",
     "#3"
   ],
-  "git_baseline_head": "a0c5b4c8cd0f478decc14964d3cc9952ccb51677",
+  "git_baseline_head": "ccb1b85eff5783744153a388a19475fcc984158e",
   "baseline_checked_at": "2026-12-25"
 }

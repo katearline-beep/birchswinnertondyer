@@ -1016,6 +1016,35 @@
           "evidence": "Given algebraic rank four, B=((4,3),(5,-2),(6,-1),(8,7)) generates E(Q) and the Session 56 lattice has index three. Under C-0054 vanishing and the analytic inputs the normalized BSD ratio is within 10^-15 of one. This isolates one as the only integer candidate."
         }
       ]
+    },
+    {
+      "id": "LF-026",
+      "experiment_id": "EX-029",
+      "title": "A uniform two-digit obstruction and an effective cutoff",
+      "known_baseline": "Subject to the rank, theorem applications and symbol calculations, Sha[p] vanishes for all 23 primes from 5 through 97. The lift at 7 is 21 mod 49. Vanishing at 3 additionally needs the octic class-group upper bound.",
+      "missing_arrow": "There is no effective cutoff or uniform nonvanishing proof. The multiplicative prime 117223 and exact complex comparison also remain open.",
+      "hypothetical_bridge": "Use prime-order classes to preserve the full period of every signed difference and seek effective bounds for a single fixed geometric model.",
+      "if_then_statement": "IF a uniform effective upper bound below 101 on prime divisors is established with finiteness and the octic bound THEN the verified exclusions imply trivial Sha.",
+      "would_unlock": "A finite verification of trivial Sha independent of the complex ratio.",
+      "unverified_dependencies": "The geometric constants and adaptation of the period construction need proof. The octic class bound remains conditional.",
+      "negative_control": "The first residue at 7 vanishes. Reject treating this as evidence for nonzero Sha or as a determination modulo 49.",
+      "next_decisive_test": "Extract an effective common threshold from the finiteness argument and independently certify the octic class-group bound.",
+      "kill_criterion": "Reject a cutoff without explicit constants on the same model, and any inference of uniform nonvanishing from a finite table.",
+      "source": "https://kurihara.math.keio.ac.jp/RefinedConjectures%28KimKuirhara%29.pdf",
+      "test_path": "research/proof_labs/session58_check.py",
+      "gate": "G2",
+      "decision": "active",
+      "proof_status": "speculative",
+      "novelty_status": "unverified",
+      "reviewed": false,
+      "not_unlocked": "There is no effective cutoff or uniform nonvanishing proof. The multiplicative prime 117223 and exact complex comparison also remain open.",
+      "decision_log": [
+        {
+          "date": "2026-12-25",
+          "outcome": "active",
+          "evidence": "Subject to the rank, theorem applications and symbol calculations, Sha[p] vanishes for all 23 primes from 5 through 97. The lift at 7 is 21 mod 49. Vanishing at 3 additionally needs the octic class-group upper bound."
+        }
+      ]
     }
   ]
 }
