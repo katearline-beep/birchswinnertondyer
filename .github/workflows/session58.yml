@@ -39,3 +39,16 @@ jobs:
           set -euo pipefail
           image_id=$(cat /tmp/sage-image.txt)
           timeout --signal=TERM --kill-after=15s 900 docker run --rm --memory=6g --memory-swap=6g --cpus=2 --network=none -e HOME=/tmp -v "$PWD:/work:ro" -w /work --entrypoint /home/sage/sage/sage "$image_id" -python research/proof_labs/session58_ordinary.py
+  diagnostics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends pari-gp
+      - run: |
+          set -euo pipefail
+          gp -q -f -s 512000000 research/proof_labs/session58_fields.gp 2>&1 | tee /tmp/descent
+          ! grep -F '***' /tmp/descent || exit 1
+          grep -q '^PASS provisional fields only' /tmp/descent
